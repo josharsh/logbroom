@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Clean blue background -->
+  <rect width="128" height="128" fill="#2196F3" rx="16"/>
+
+  <!-- Broom handle (brown) -->
+  <rect x="56" y="25" width="8" height="50" fill="#8B4513" rx="4"/>
+
+  <!-- Broom head connector -->
+  <ellipse cx="60" cy="73" rx="12" ry="6" fill="#A0522D"/>
+
+  <!-- Bristles (golden/yellow) -->
+  <path d="M 40 75 L 45 78 L 48 88 L 52 78 L 56 88 L 60 78 L 64 88 L 68 78 L 72 88 L 76 78 L 80 75 L 60 72 Z"
+        fill="#FFD700" stroke="#FFA500" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Sweeping motion lines (white) -->
+  <path d="M 85 82 Q 90 80 95 82" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <path d="M 82 88 Q 88 86 94 88" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <path d="M 80 94 Q 87 92 94 94" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+
+  <!-- Clean sparkles (green/white) -->
+  <circle cx="35" cy="50" r="4" fill="#4CAF50"/>
+  <circle cx="88" cy="58" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="42" cy="40" r="3" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Star sparkle -->
+  <path d="M 90 45 L 91.5 48 L 94.5 49.5 L 91.5 51 L 90 54 L 88.5 51 L 85.5 49.5 L 88.5 48 Z"
+        fill="#FFFFFF" opacity="0.95"/>
+</svg>
