@@ -1,0 +1,240 @@
+{
+  "name": "logbroom",
+  "displayName": "LogBroom - Pre-Commit Debug Cleaner",
+  "description": "Sweep away debug logs before they ship. Automatically detect and remove debug logs from staged files before commit.",
+  "version": "0.1.2",
+  "publisher": "Josharsh",
+  "author": {
+    "name": "Harsh Joshi",
+    "url": "https://github.com/josharsh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/josharsh/logbroom"
+  },
+  "bugs": {
+    "url": "https://github.com/josharsh/logbroom/issues"
+  },
+  "homepage": "https://github.com/josharsh/logbroom#readme",
+  "galleryBanner": {
+    "color": "#2196F3",
+    "theme": "dark"
+  },
+  "icon": "media/icons/logo.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "debug",
+    "console.log",
+    "git",
+    "pre-commit",
+    "clean",
+    "logging",
+    "patterns",
+    "staged files",
+    "commit hook"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "logbroom.scanStaged",
+        "title": "Scan Staged Files for Debug Logs",
+        "category": "LogBroom",
+        "icon": "$(search)"
+      },
+      {
+        "command": "logbroom.cleanStaged",
+        "title": "Clean Debug Logs from Staged Files",
+        "category": "LogBroom",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "logbroom.managePatterns",
+        "title": "Manage Debug Patterns",
+        "category": "LogBroom",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "logbroom.testPattern",
+        "title": "Test Pattern Against Current File",
+        "category": "LogBroom",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "logbroom.scanCurrentFile",
+        "title": "Scan Current File for Debug Logs",
+        "category": "LogBroom",
+        "icon": "$(file)"
+      },
+      {
+        "command": "logbroom.installGitHook",
+        "title": "Install Pre-Commit Git Hook",
+        "category": "LogBroom",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "logbroom.showStats",
+        "title": "Show Debug Log Statistics",
+        "category": "LogBroom",
+        "icon": "$(graph)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "logbroom.scanStaged",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "gitOpenRepositoryCount > 0"
+      },
+      {
+        "command": "logbroom.scanCurrentFile",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l"
+      }
+    ],
+    "configuration": {
+      "title": "LogBroom",
+      "properties": {
+        "logbroom.patterns": {
+          "type": "array",
+          "default": [],
+          "description": "Custom debug log patterns (in addition to built-in patterns)",
+          "items": {
+            "type": "object"
+          }
+        },
+        "logbroom.autoScanOnCommit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan staged files before commit"
+        },
+        "logbroom.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notifications when debug logs are found"
+        },
+        "logbroom.installGitHook": {
+          "type": "boolean",
+          "default": false,
+          "description": "Install pre-commit git hook (experimental)"
+        },
+        "logbroom.excludePaths": {
+          "type": "array",
+          "default": [
+            "node_modules/",
+            "dist/",
+            "build/",
+            ".git/",
+            "out/",
+            "vendor/",
+            "target/"
+          ],
+          "description": "Paths to exclude from scanning",
+          "items": {
+            "type": "string"
+          }
+        },
+        "logbroom.fileTypes": {
+          "type": "array",
+          "default": [
+            ".js",
+            ".ts",
+            ".jsx",
+            ".tsx",
+            ".py",
+            ".go",
+            ".rs",
+            ".java",
+            ".rb",
+            ".cs",
+            ".php",
+            ".cpp",
+            ".c",
+            ".swift",
+            ".kt",
+            ".dart"
+          ],
+          "description": "File extensions to scan",
+          "items": {
+            "type": "string"
+          }
+        },
+        "logbroom.highlightInEditor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight matched debug logs in the editor"
+        },
+        "logbroom.statusBarEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show debug log counter in status bar"
+        },
+        "logbroom.whitelist": {
+          "type": "array",
+          "default": [],
+          "description": "Files to never clean (supports glob patterns)",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "logbroom.scanStaged",
+          "when": "gitOpenRepositoryCount > 0"
+        },
+        {
+          "command": "logbroom.cleanStaged",
+          "when": "gitOpenRepositoryCount > 0"
+        },
+        {
+          "command": "logbroom.installGitHook",
+          "when": "gitOpenRepositoryCount > 0"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "logbroom.scanStaged",
+          "group": "navigation",
+          "when": "scmProvider == git"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "logbroom.scanCurrentFile",
+          "group": "logbroom",
+          "when": "editorTextFocus"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}

@@ -1,0 +1,38 @@
+# Build output
+out/
+dist/
+*.js.map
+
+# Dependencies
+node_modules/
+
+# VS Code test runner
+.vscode-test/
+
+# Packaged extension
+*.vsix
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.idea/
+*.swp
+*.swo
+
+# Environment and secrets
+.env
+.env.local
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# VS Code local settings
+.vscode/settings.json
+
+# Claude
+.claude/
